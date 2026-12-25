@@ -1,0 +1,110 @@
+.lc {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.lc-msg {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--slate);
+}
+
+.lc-msg-error {
+  color: #ff6b6b;
+}
+
+/* Stats line */
+.lc-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 24px;
+  color: var(--slate);
+  font-size: 0.85rem;
+}
+
+.lc-stats p:first-child {
+  flex-basis: 100%;
+  font-size: 1.1rem;
+  color: var(--navy);
+}
+
+.lc-stats strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* Calendar: months separated by a clear gap */
+.lc-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.lc-months {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+}
+
+.lc-month {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lc-weeks {
+  display: flex;
+  gap: 3px;
+}
+
+.lc-week {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lc-cell {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  transition: transform 0.12s ease;
+}
+
+.lc-cell:hover {
+  transform: scale(1.3);
+}
+
+.lc-blank {
+  visibility: hidden;
+}
+
+/* Heatmap palette, matching the LeetCode screenshot */
+.lvl-0 { background: rgba(136, 146, 176, 0.14); }
+.lvl-1 { background: #0e4a2b; }
+.lvl-2 { background: #14803f; }
+.lvl-3 { background: #2fbe5c; }
+.lvl-4 { background: #8ff0b0; }
+
+.lc-month-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--slate);
+  white-space: nowrap;
+}
+
+/* Legend */
+.lc-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--slate);
+}
+
+.lc-legend .lc-cell {
+  margin: 0 2px;
+}

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Projects from './components/Projects';
 import TechOrbit from './components/TechOrbit';
 import TechStack from './components/TechStack';
 import LeetCodeStreak from './components/LeetCodeStreak';
@@ -129,8 +130,8 @@ function App() {
             <div className="tagline">Aspiring Systems Developer</div>
             <p className="location-tag">— based in Kolkata, India</p>
             <p className="bio">
-              I'm a software engineer specializing in building (and occasionally designing) exceptional digital experiences. 
-              Currently, I'm focused on building accessible, human-centered products at <span className="highlight">Your Company</span>.
+              I'm a software devoloper specializing in building (and occasionally designing) exceptional digital experiences. 
+              Currently, I'm focused on building accessible, human-centered products.
             </p>
             <a href="#projects" className="cta-btn">Check out my work!</a>
           </div>
@@ -162,7 +163,7 @@ function App() {
             
             <div className="about-image-container">
               <div className="about-image-wrapper">
-                <img src="./profile.PNG" alt="Arindam Samadder" />
+                <img src="./profile.png" alt="Arindam Samadder" />
               </div>
             </div>
           </div>
@@ -170,10 +171,9 @@ function App() {
 
         <section id="leetcode" className="section fade-in">
           <h2 className="section-title"><span>02.</span> Algorithmic Consistency</h2>
-          
-          <div className="card leetcode-content" style={{ padding: '30px' }}>
+          <div className="card leetcode-content">
             <p style={{ color: 'var(--slate)', marginBottom: '20px' }}>
-              I believe in continuous learning and problem-solving. Here is my LeetCode submission streak over the last 6 months.
+              I believe in continuous learning and problem-solving. Here is my LeetCode submission streak over the last year.
             </p>
             <LeetCodeStreak />
           </div>
@@ -196,37 +196,7 @@ function App() {
 
         <section id="projects" className="section fade-in">
           <h2 className="section-title"><span>04.</span> Some Things I've Built</h2>
-          
-          <div className="project">
-            <div className="project-content">
-              <p className="project-overline">Featured Project</p>
-              <h3 className="project-title">Halcyon Theme</h3>
-              <div className="project-description">
-                <p>A minimal, dark blue theme for VS Code, Sublime Text, Atom, iTerm, and more. Available on Visual Studio Marketplace, Package Control, Atom Package Manager, and npm.</p>
-              </div>
-              <ul className="project-tech-list">
-                <li>VS Code</li>
-                <li>Sublime Text</li>
-                <li>Atom</li>
-                <li>iTerm2</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="project">
-            <div className="project-content">
-              <p className="project-overline">Featured Project</p>
-              <h3 className="project-title">Spotify Profile</h3>
-              <div className="project-description">
-                <p>A web app for visualizing personalized Spotify data. View your top artists, top tracks, recently played tracks, and detailed audio information about each track.</p>
-              </div>
-              <ul className="project-tech-list">
-                <li>React</li>
-                <li>Styled Components</li>
-                <li>Express</li>
-              </ul>
-            </div>
-          </div>
+          <Projects />
         </section>
 
         <section id="contact" className="section contact-section fade-in">

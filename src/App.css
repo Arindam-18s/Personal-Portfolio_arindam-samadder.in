@@ -673,3 +673,6 @@
     display: flex;
   }
 }
+.leetcode-content {
+  padding: 30px;
+}
