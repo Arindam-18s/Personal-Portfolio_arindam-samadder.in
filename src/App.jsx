@@ -163,7 +163,7 @@ function App() {
             
             <div className="about-image-container">
               <div className="about-image-wrapper">
-                <img src="./profile.png" alt="Arindam Samadder" />
+                <img src="./profile.PNG" alt="Arindam Samadder" />
               </div>
             </div>
           </div>
