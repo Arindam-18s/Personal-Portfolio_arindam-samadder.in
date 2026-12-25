@@ -81,7 +81,6 @@ function App() {
 
   return (
     <div className="layout">
-      {/* Add the conditional class here */}
         <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
           <a href="#top" className="logo">AS.</a>
           
@@ -115,7 +114,7 @@ function App() {
       {/* RIGHT SIDEBAR - EMAIL */}
       <aside className="sidebar right-sidebar">
         <div className="email-link">
-          <a href="arindam.samadder18@gmail.com">hello@arindam.com</a>
+          <a href="arindam.samadder18@gmail.com">arindam.samadder18@gmail.com</a>
         </div>
         <div className="line"></div>
       </aside>
@@ -172,13 +171,7 @@ function App() {
         <section id="leetcode" className="section fade-in">
           <h2 className="section-title"><span>02.</span> Algorithmic Consistency</h2>
           
-          <div className="leetcode-content" style={{ 
-            background: '#112240', 
-            padding: '30px', 
-            borderRadius: '8px', 
-            border: '1px solid #233554',
-            boxShadow: '0 10px 30px -15px rgba(2,12,27,0.7)'
-          }}>
+          <div className="card leetcode-content" style={{ padding: '30px' }}>
             <p style={{ color: 'var(--slate)', marginBottom: '20px' }}>
               I believe in continuous learning and problem-solving. Here is my LeetCode submission streak over the last 6 months.
             </p>
@@ -191,7 +184,7 @@ function App() {
           <div className="experience-content">
             <div className="job">
               <h3 className="role-title">Data Science Intern <span className="company">@ IDEAS-TIH Indian Statistical Institute Kolkata</span></h3>
-              <p className="date">Sept. 2026 - Present</p>
+              <p className="date">Sept. 2026 - Dec. 2026</p>
               <ul className="job-duties">
                 <li>Deliver high-quality, robust production code for a diverse array of projects.</li>
                 <li>Work alongside Fellow Researchers and Trainees to lead the research, development, and architecture of technical solutions.</li>
@@ -255,8 +248,8 @@ function App() {
           <a href="https://www.linkedin.com/in/arindam-samadder/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
             <LinkedinIcon />
           </a>
-          <a href="mailto:hello@arindam.com" className="mobile-email">
-            hello@arindam.com
+          <a href="mailto:arindam.samadder18@gmail.com" className="mobile-email">
+            arindam.samadder18@gmail.com
           </a>
         </div>
         <p className="mobile-credit">
