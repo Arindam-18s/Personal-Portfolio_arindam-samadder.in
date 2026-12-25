@@ -14,6 +14,7 @@ export default function LeetCodeStreak({ username = 'arindamsamadder18' }) {
   const [submissions, setSubmissions] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(null);
 
   useEffect(() => {
     fetch(`/api/leetcode?username=${username}`)
@@ -42,17 +43,21 @@ export default function LeetCodeStreak({ username = 'arindamsamadder18' }) {
     countByDay.set(Math.floor(Number(ts) / 86400), n);
   });
 
-  // The past 365 days, ending today
+  // The past 6 months, ending today (inclusive)
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+
   const start = new Date(today);
-  start.setDate(start.getDate() - 364);
+  start.setMonth(start.getMonth() - 6);
+  start.setDate(start.getDate() + 1);
 
   const days = [];
-  for (let i = 0; i <= 364; i++) {
-    const date = new Date(start);
-    date.setDate(start.getDate() + i);
-    days.push({ date, count: countByDay.get(dayIndexOf(date)) ?? 0 });
+  {
+    const cur = new Date(start);
+    while (cur <= today) {
+      days.push({ date: new Date(cur), count: countByDay.get(dayIndexOf(cur)) ?? 0 });
+      cur.setDate(cur.getDate() + 1);
+    }
   }
 
   // Stats computed from the same data
@@ -95,7 +100,7 @@ export default function LeetCodeStreak({ username = 'arindamsamadder18' }) {
     <div className="lc">
       <div className="lc-stats">
         <p>
-          <strong>{total.toLocaleString()}</strong> submissions in the past year
+          <strong>{total.toLocaleString()}</strong> submissions in the past 6 months
         </p>
         <p>
           Active days: <strong>{activeDays}</strong>
@@ -112,17 +117,27 @@ export default function LeetCodeStreak({ username = 'arindamsamadder18' }) {
               <div className="lc-weeks">
                 {group.columns.map((col, ci) => (
                   <div className="lc-week" key={ci}>
-                    {col.map((day, di) =>
-                      day ? (
-                        <span
+                    {col.map((day, di) => {
+                      if (!day) {
+                        return <span key={di} className="lc-cell lc-blank" aria-hidden="true" />;
+                      }
+
+                      const dateKey = day.date.toISOString().slice(0, 10);
+                      const isSelected = selectedDate === dateKey;
+
+                      return (
+                        <button
+                          type="button"
                           key={di}
-                          className={`lc-cell lvl-${levelFor(day.count)}`}
+                          className={`lc-cell lvl-${levelFor(day.count)}${isSelected ? ' is-selected' : ''}`}
                           title={`${day.count} submission${day.count === 1 ? '' : 's'} on ${day.date.toDateString()}`}
+                          aria-label={`${day.count} submissions on ${day.date.toDateString()}`}
+                          onClick={() =>
+                            setSelectedDate((prev) => (prev === dateKey ? null : dateKey))
+                          }
                         />
-                      ) : (
-                        <span key={di} className="lc-cell lc-blank" />
-                      )
-                    )}
+                      );
+                    })}
                   </div>
                 ))}
               </div>
