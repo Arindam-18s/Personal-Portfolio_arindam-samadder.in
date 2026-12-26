@@ -31,7 +31,7 @@ export const featuredProjects = [
     liveUrl: 'https://shohorer-shondhaz.onrender.com',
     repoUrl: 'https://github.com/Arindam-18s/Shohorer-Shondhazz-v1',
     thumb: { from: '#f59e0b', to: '#7c2d12', pattern: 'dots', icon: SiNodedotjs, url: 'shohorer-shondhaz.onrender.com' },
-    image: "public/shohorer-shondhaz.png",
+    image: "/shohorer-shondhaz.PNG",
     architecture: ['Browser · Leaflet + EJS', 'Express 5 API', 'MongoDB Atlas'],
     engineering: [
       {
@@ -78,7 +78,7 @@ export const featuredProjects = [
     liveUrl: 'https://altius-ai.vercel.app', // TODO: add the live URL if it is deployed
     repoUrl: 'https://github.com/Arindam-18s/Altius.ai.git', // TODO: real repo URL
     thumb: { from: '#0d9488', to: '#134e4a', pattern: 'rings', icon: SiReact, url: 'altius.app' },
-    image: "public/altius.png",
+    image: "/altius.PNG",
     architecture: ['React frontend', 'Express REST API', 'Supabase (Postgres + Auth)'],
     engineering: [
       {
@@ -125,7 +125,7 @@ export const featuredProjects = [
     liveUrl: 'https://github.com/Arindam-18s/KESTREL.git',
     repoUrl: 'https://github.com/Arindam-18s/KESTREL.git', // TODO: real repo URL
     thumb: { from: '#1e3a8a', to: '#020617', pattern: 'grid', icon: SiLinux, url: 'kestrel.local' },
-    image: "public/kestrel.png",
+    image: "/kestrel.PNG",
     architecture: ['React dashboard', 'Node.js API', 'Root helper (sudo)', 'C runtime → Linux kernel'],
     engineering: [
       {
