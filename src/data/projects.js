@@ -16,12 +16,12 @@ import {
 export const featuredProjects = [
   {
     id: 'shondhazz',
-    title: "শহরে'র Shondhazz",
-    summary: 'Local discovery platform for Kolkata with an AI route planner that plots itineraries on a live map.',
+    title: "শহরে`র Shondhazz",
+    summary: 'শহরে`র Shondhazz — Local Discovery, Social Feed & AI Route Mapper that plots itineraries on a live map for Kolkata.',
     description:
       'Users share geo-tagged posts, list local businesses, and chat with an AI guide. Suggested places and multi-stop walking or driving routes are drawn on an interactive map.',
     tags: ['Web', 'AI/ML'],
-    year: '2026',
+    category: 'Web Platform · AI', dateCode: '2K26',
     stack: [
       { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
       { name: 'Express 5', icon: SiExpress, color: '#ffffff' },
@@ -31,7 +31,7 @@ export const featuredProjects = [
     liveUrl: 'https://shohorer-shondhaz.onrender.com',
     repoUrl: 'https://github.com/Arindam-18s/Shohorer-Shondhazz-v1',
     thumb: { from: '#f59e0b', to: '#7c2d12', pattern: 'dots', icon: SiNodedotjs, url: 'shohorer-shondhaz.onrender.com' },
-    image: null,
+    image: "public/shohorer-shondhaz.png",
     architecture: ['Browser · Leaflet + EJS', 'Express 5 API', 'MongoDB Atlas'],
     engineering: [
       {
@@ -56,8 +56,8 @@ export const featuredProjects = [
       },
     ],
     metrics: [
-      { value: '4', label: 'core features' },
-      { value: '3', label: 'external services' },
+      { value: '8+', label: 'core features' },
+      { value: '3+', label: 'external services' },
       { value: '/healthz', label: 'health endpoint' },
     ],
   },
@@ -68,17 +68,17 @@ export const featuredProjects = [
     description:
       'Students check in under a generated anonymous ID. They take PHQ-9 and GAD-7 assessments, track mood, play stress-relief games, post in a peer community, and book counselor sessions. Built as a team project for an MCA course at Techno India University.',
     tags: ['Web', 'AI/ML'],
-    year: '2026',
+    category: 'Mental Wellness Platform', dateCode: '2K26', highlight: true,
     stack: [
       { name: 'React', icon: SiReact, color: '#61DAFB' },
       { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
       { name: 'Express', icon: SiExpress, color: '#ffffff' },
       { name: 'Supabase', icon: SiSupabase, color: '#3ECF8E' },
     ],
-    liveUrl: null, // TODO: add the live URL if it is deployed
-    repoUrl: 'https://github.com/TODO/altius', // TODO: real repo URL
+    liveUrl: 'https://altius-ai.vercel.app', // TODO: add the live URL if it is deployed
+    repoUrl: 'https://github.com/Arindam-18s/Altius.ai.git', // TODO: real repo URL
     thumb: { from: '#0d9488', to: '#134e4a', pattern: 'rings', icon: SiReact, url: 'altius.app' },
-    image: null,
+    image: "public/altius.png",
     architecture: ['React frontend', 'Express REST API', 'Supabase (Postgres + Auth)'],
     engineering: [
       {
@@ -115,17 +115,17 @@ export const featuredProjects = [
     description:
       'Creates disposable MySQL, Python, and Node.js sandboxes, each with its own namespaces, filesystem, memory and CPU limits, bandwidth caps, and expiry. Managed through a Node API, a CLI, and a React dashboard. Built to learn how containers work at the kernel level, not as a production runtime.',
     tags: ['Systems', 'C'],
-    year: '2026',
+    category: 'Systems · Container Runtime', dateCode: '2K26',
     stack: [
       { name: 'C', icon: SiC, color: '#A8B9CC' },
       { name: 'Linux', icon: SiLinux, color: '#FCC624' },
       { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
       { name: 'MySQL', icon: SiMysql, color: '#4479A1' },
     ],
-    liveUrl: null,
-    repoUrl: 'https://github.com/TODO/kestrel', // TODO: real repo URL
+    liveUrl: 'https://github.com/Arindam-18s/KESTREL.git',
+    repoUrl: 'https://github.com/Arindam-18s/KESTREL.git', // TODO: real repo URL
     thumb: { from: '#1e3a8a', to: '#020617', pattern: 'grid', icon: SiLinux, url: 'kestrel.local' },
-    image: null,
+    image: "public/kestrel.png",
     architecture: ['React dashboard', 'Node.js API', 'Root helper (sudo)', 'C runtime → Linux kernel'],
     engineering: [
       {
@@ -158,9 +158,9 @@ export const featuredProjects = [
       },
     ],
     metrics: [
-      { value: '8 / 8', label: 'isolation and cleanup checks' },
+      { value: '8/8', label: 'isolation and cleanup checks' },
       { value: '292 → 239 KB/s', label: 'uncapped → 2 Mbit/s cap' },
-      { value: '3', label: 'engines' },
+      { value: '10+', label: 'engines' },
     ],
   },
 ];

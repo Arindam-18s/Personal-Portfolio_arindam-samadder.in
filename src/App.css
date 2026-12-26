@@ -673,6 +673,155 @@
     display: flex;
   }
 }
-.leetcode-content {
-  padding: 30px;
+
+
+/* --- Tighter vertical gap between sections --- */
+.section {
+  padding-top: clamp(24px, 4vw, 56px);
+  padding-bottom: clamp(24px, 4vw, 56px);
+}
+
+.main-content {
+  padding-bottom: 40px;
+}
+
+.projects .subsection {
+  margin-bottom: 56px;
+}
+
+
+
+
+
+
+
+/* --- Deep Space / 3D Planetary Background --- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12%; /* Extra bleed so 3D drift never exposes edges */
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    /* Near stars (bright, crisp) */
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(216, 180, 254, 0.85) 1.2px, transparent 2px),
+    /* Mid stars */
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 1px, transparent 1.4px),
+    radial-gradient(circle, rgba(167, 139, 250, 0.55) 1.4px, transparent 2.2px),
+    /* Distant dust stars */
+    radial-gradient(circle, rgba(255, 255, 255, 0.28) 0.8px, transparent 1.2px),
+    /* Cosmic / planetary nebula glows */
+    radial-gradient(ellipse at 18% 12%, rgba(139, 92, 246, 0.16), transparent 42%),
+    radial-gradient(ellipse at 82% 78%, rgba(99, 102, 241, 0.12), transparent 48%),
+    radial-gradient(ellipse at 55% 50%, rgba(168, 85, 247, 0.07), transparent 55%);
+
+  /* Varied prime-ish tile sizes break up grid repetition into natural star scatter */
+  background-size:
+    197px 197px,
+    283px 283px,
+    131px 131px,
+    359px 359px,
+    89px 89px,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+
+  background-position:
+    17px 29px,
+    113px 71px,
+    53px 149px,
+    211px 37px,
+    7px 97px,
+    0 0,
+    0 0,
+    0 0;
+
+  will-change: transform, opacity;
+  animation: spaceDrift3D 45s ease-in-out infinite alternate;
+}
+
+/* Orbital rings, foreground twinkling stars & planetary rim light */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    /* Foreground bright stars */
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 1.3px, transparent 2.1px),
+    radial-gradient(circle, rgba(192, 132, 252, 0.8) 1.6px, transparent 2.6px),
+    /* Massive tilted planetary ring / orbital glow */
+    radial-gradient(
+      ellipse 75% 28% at 50% 48%,
+      transparent 58%,
+      rgba(139, 92, 246, 0.09) 70%,
+      rgba(168, 85, 247, 0.16) 74%,
+      transparent 80%
+    ),
+    /* Soft dark vignette to push depth into corners */
+    radial-gradient(
+      ellipse at 50% 45%,
+      transparent 45%,
+      rgba(3, 2, 8, 0.72) 100%
+    );
+
+  background-size:
+    421px 421px,
+    313px 313px,
+    140% 140%,
+    100% 100%;
+
+  background-position:
+    67px 191px,
+    241px 43px,
+    center,
+    center;
+
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
+
+  will-change: transform, opacity;
+  animation:
+    spaceParallax 32s ease-in-out infinite alternate,
+    starTwinkle 6s ease-in-out infinite;
+}
+
+@keyframes spaceDrift3D {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(1.2%, 0.8%, 0) scale(1.03) rotate(0.6deg);
+  }
+  100% {
+    transform: translate3d(1.8%, -1.2%, 0) scale(1.015) rotate(-0.6deg);
+  }
+}
+
+@keyframes spaceParallax {
+  0% {
+    transform: translate3d(1.5%, 1%, 0) scale(1.02) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(-1.8%, -1.2%, 0) scale(1.05) rotate(-1deg);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
 }

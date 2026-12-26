@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Projects from './components/Projects';
+import AcademicStatus from './components/AcademicStatus';
 import TechOrbit from './components/TechOrbit';
 import TechStack from './components/TechStack';
 import LeetCodeStreak from './components/LeetCodeStreak';
@@ -40,15 +41,15 @@ function ContactForm() {
     <form onSubmit={handleSubmit} className="contact-form">
       <div className="form-row">
         <label htmlFor="name">Name</label>
-        <input id="name" name="name" type="text" required />
+        <input id="name" name="name" type="text" placeholder="Please enter your name" required />
       </div>
       <div className="form-row">
         <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" required />
+        <input id="email" name="email" type="email" placeholder="hello@your-query.com"required />
       </div>
       <div className="form-row">
         <label htmlFor="message">Message</label>
-        <textarea id="message" name="message" rows="5" required />
+        <textarea id="message" name="message" rows="4" placeholder="Hey, i wanted to talk to you about this opportunity ...." required />
       </div>
       <button type="submit" disabled={status === "sending"} className="submit-btn">
         {status === "sending" ? "Sending…" : "Say Hello"}
@@ -143,44 +144,57 @@ function App() {
         {/* ABOUT */}
         <section id="about" className="section fade-in">
           <h2 className="section-title"><span>01.</span> About Me</h2>
+
           <div className="about-content">
             <div className="about-text">
-              <p>Hello! My name is Arindam and I enjoy creating things that live on the internet. My interest in web development started back in 2012 when I decided to try editing custom Tumblr themes — turns out hacking together a custom reblog button taught me a lot about HTML & CSS!</p>
-              <p>Fast-forward to today, and I've had the privilege of working at <a href="#" className="inline-link">an advertising agency</a>, <a href="#" className="inline-link">a start-up</a>, <a href="#" className="inline-link">a huge corporation</a>, and <a href="#" className="inline-link">a student-led design studio</a>. My main focus these days is building accessible, inclusive products and digital experiences at <a href="#" className="inline-link">Upstatement</a> for a variety of clients.</p>
-              <p>I also recently <a href="#" className="inline-link">launched a course</a> that covers everything you need to build a web app with the Spotify API using Node & React.</p>
-              <p>Here are a few technologies I've been working with recently:</p>
-              
+              <p>
+                I'm Arindam, a computer science graduate from Kolkata, now <span className="highlight">pursuing a Master's in Computer
+                Applications at Techno India University.</span> I have a B.Sc. (Hons.) in Computer Science from the
+                University of Calcutta, graduated in first class, and I'm currently maintaining a GPA of 8.82
+                out of 10 in my MCA.
+              </p>
+
+              <p>
+                I enjoy building scalable web applications with authentication, database integration, API
+                development, and responsive interfaces. I've worked on Node.js and C backends and on
+                integrating AI and machine learning into real products, with a strong base in data structures
+                and algorithms, OOP, DBMS, operating systems, and system design.
+              </p>
+
+              <p>
+                Currently I'm a <span className="highlight">Data Science Intern at IDEAS-TIH, Indian Statistical
+                Institute Kolkata</span>, writing production-quality code and working with researchers on AI and
+                machine learning. I'm most interested in software engineering and AI-driven applications.
+              </p>
+
+              <p>Here are the technologies I work with most:</p>
+
               <ul className="skills-list">
                 <li>Python</li>
-                <li>Java</li>
-                <li>JavaScript (ES6+)</li>
-                <li>SQL</li>
-                <li>Express.js</li>
+                <li>JavaScript</li>
                 <li>Node.js</li>
-                <li>MS-Office 365</li>
+                <li>Express.js</li>
+                <li>SQL</li>
+                <li>MongoDB</li>
+                <li>Git</li>
+                <li>Java</li>
+                <li>C</li>
+                <li>Docker</li>
               </ul>
             </div>
-            
+
             <div className="about-image-container">
               <div className="about-image-wrapper">
-                <img src="./profile.PNG" alt="Arindam Samadder" />
+                <img src="/profile.PNG" alt="Arindam Samadder" />
               </div>
             </div>
           </div>
         </section>
 
-        <section id="leetcode" className="section fade-in">
-          <h2 className="section-title"><span>02.</span> Algorithmic Consistency</h2>
-          <div className="card leetcode-content">
-            <p style={{ color: 'var(--slate)', marginBottom: '20px' }}>
-              I believe in continuous learning and problem-solving. Here is my LeetCode submission streak over the last year.
-            </p>
-            <LeetCodeStreak />
-          </div>
-        </section>
-
         <section id="experience" className="section fade-in">
-          <h2 className="section-title"><span>03.</span> Where I've Collaborated</h2>
+          <h2 className="section-title"><span>03.</span> Academic Journey So Far</h2>
+          <AcademicStatus />
+          <h2 className="section-title"><span>🏑</span> Where I've Collaborated</h2>
           <div className="experience-content">
             <div className="job">
               <h3 className="role-title">Data Science Intern <span className="company">@ IDEAS-TIH Indian Statistical Institute Kolkata</span></h3>
@@ -194,6 +208,17 @@ function App() {
           </div>
         </section>
 
+        <section id="leetcode" className="section fade-in">
+          <h2 className="section-title"><span>02.</span> Algorithmic Consistency</h2>
+          
+          <div className="card leetcode-content" style={{ padding: '30px' }}>
+            <p style={{ color: 'var(--slate)', marginBottom: '20px' }}>
+              I believe in continuous learning and problem-solving. Here is my LeetCode submission streak over the last 6 months.
+            </p>
+            <LeetCodeStreak />
+          </div>
+        </section>
+
         <section id="projects" className="section fade-in">
           <h2 className="section-title"><span>04.</span> Some Things I've Built</h2>
           <Projects />
@@ -203,7 +228,7 @@ function App() {
           <p className="overline">05. What's Next?</p>
           <h2 className="contact-heading">Get In Touch</h2>
           <p className="contact-text">
-            Although I'm not currently looking for any new opportunities, my inbox is always open. 
+            Hey, I am currently looking for new opportunities, my inbox is always open. 
             Whether you have a question or just want to say hi, I'll try my best to get back to you!
           </p>
           <ContactForm />

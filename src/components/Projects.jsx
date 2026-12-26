@@ -4,7 +4,7 @@ import ProjectThumb from './ProjectThumb';
 import './Projects.css';
 
 const ExternalIcon = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M7 17L17 7M9 7h8v8" />
   </svg>
 );
@@ -47,10 +47,19 @@ function DeepDive({ project }) {
 }
 
 function FeaturedCard({ project }) {
-  const isLive = Boolean(project.liveUrl);
+  const liveHref = project.liveUrl || undefined;
+  const repoHref = project.repoUrl || undefined;
 
   return (
-    <article className="featured-card">
+    <article className={`featured-card${project.highlight ? ' is-highlight' : ''}`}>
+      <header className="card-top">
+        <span className="pill pill-category">
+          <i aria-hidden="true" />
+          {project.category}
+        </span>
+        <span className="pill pill-date">{project.dateCode}</span>
+      </header>
+
       <div className="featured-thumb">
         <ProjectThumb
           title={project.title}
@@ -59,36 +68,50 @@ function FeaturedCard({ project }) {
           image={project.image}
           variant="large"
         />
+        <a
+          className="thumb-overlay"
+          href={liveHref || repoHref}
+          target="_blank"
+          rel="noreferrer"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <span>
+            {liveHref ? 'View live' : 'View code'} <ExternalIcon />
+          </span>
+        </a>
       </div>
 
       <div className="featured-body">
-        <div className="card-meta">
-          <span className={`badge${isLive ? '' : ' badge-source'}`}>
-            {isLive ? 'Live' : 'Source'}
-          </span>
-          <span className="card-year">{project.year}</span>
-        </div>
-
         <h3 className="card-title">{project.title}</h3>
-        <p className="card-summary">{project.summary}</p>
         <p className="card-desc">{project.description}</p>
 
-        <ul className="stack-list" aria-label="Tech stack">
+        <ul className="tag-row" aria-label="Tech stack">
           {project.stack.map(({ name, icon: StackIcon, color }) => (
-            <li key={name}>
-              {StackIcon && <StackIcon color={color} size={14} aria-hidden="true" />}
+            <li className="tag" key={name}>
+              {StackIcon && <StackIcon color={color} size={12} aria-hidden="true" />}
               {name}
             </li>
           ))}
         </ul>
 
         <div className="card-actions">
-          {isLive && (
-            <a className="btn btn-primary" href={project.liveUrl} target="_blank" rel="noreferrer">
-              Live demo <ExternalIcon />
-            </a>
-          )}
-          <a className="btn btn-ghost" href={project.repoUrl} target="_blank" rel="noreferrer">
+          <a
+            className={`btn btn-primary${liveHref ? '' : ' is-empty'}`}
+            href={liveHref}
+            target="_blank"
+            rel="noreferrer"
+            aria-disabled={!liveHref}
+          >
+            View live <ExternalIcon />
+          </a>
+          <a
+            className={`btn btn-ghost${repoHref ? '' : ' is-empty'}`}
+            href={repoHref}
+            target="_blank"
+            rel="noreferrer"
+            aria-disabled={!repoHref}
+          >
             GitHub <ExternalIcon />
           </a>
         </div>
