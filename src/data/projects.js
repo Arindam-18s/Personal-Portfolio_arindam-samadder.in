@@ -31,7 +31,7 @@ export const featuredProjects = [
     liveUrl: 'https://shohorer-shondhaz.onrender.com',
     repoUrl: 'https://github.com/Arindam-18s/Shohorer-Shondhazz-v1',
     thumb: { from: '#f59e0b', to: '#7c2d12', pattern: 'dots', icon: SiNodedotjs, url: 'shohorer-shondhaz.onrender.com' },
-    image: "/shohorer-shondhaz.PNG",
+    image: "/shohorershondhaz.PNG",
     architecture: ['Browser · Leaflet + EJS', 'Express 5 API', 'MongoDB Atlas'],
     engineering: [
       {
