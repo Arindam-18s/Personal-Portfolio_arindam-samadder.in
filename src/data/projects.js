@@ -179,14 +179,14 @@ export const otherWorks = [
   },
   {
     id: 'other-2',
-    title: 'Other Work Two', // TODO
-    summary: 'One-line description.', // TODO
-    tags: ['Games', 'C++'],
+    title: 'SequenceStar Tracker', 
+    summary: 'Star Dodger - is a 2D arcade survival game developed using Python and Pygame. The game demonstrates practical use of Pygame for graphics, event handling, keyboard controls, collision detection, and game loops.',
+    tags: ['Games', 'Python', 'C++'],
     stack: [{ name: 'C++', icon: SiCplusplus, color: '#00599C' }],
     liveUrl: null,
-    repoUrl: 'https://github.com/Arindam-18s/other-repo-2', // TODO
+    repoUrl: 'https://github.com/Arindam-18s/SequenceSTAR_Tracker_Game', 
     thumb: { from: '#65a30d', to: '#1a2e05', pattern: 'grid', icon: SiCplusplus, url: 'other-2.exe' },
-    image: null,
+    image: "/SequenceStar.PNG",
   },
   {
     id: 'other-3',
