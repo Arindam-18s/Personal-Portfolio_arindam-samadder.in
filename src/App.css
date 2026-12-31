@@ -628,9 +628,14 @@
 
 .mobile-socials {
   display: flex;
-  align-items: center;
-  gap: 25px;
-  margin-bottom: 15px;
+  flex-direction: column;
+  align-items: center; /* or flex-start, depending on your alignment */
+  gap: 12px;
+}
+
+.social-icons-row {
+  display: flex;
+  gap: 16px;
 }
 
 .mobile-socials a {

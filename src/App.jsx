@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Projects from './components/Projects';
 import AcademicStatus from './components/AcademicStatus';
+import InternshipProject from './components/InternshipProject';
 import TechOrbit from './components/TechOrbit';
 import TechStack from './components/TechStack';
 import LeetCodeStreak from './components/LeetCodeStreak';
@@ -8,6 +9,74 @@ import './App.css';
 
 const GithubIcon = () => <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>;
 const LinkedinIcon = () => <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>;
+const LeetcodeIcon = (props) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    viewBox="0 0 24 24"
+    fill="#c6bd0d"
+    {...props}
+  >
+    <title>LeetCode</title>
+    <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
+  </svg>
+);
+
+const ResumeIcon = () => {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <span
+      style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="feather feather-id-card"
+        aria-label="Resume"
+      >
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <circle cx="8" cy="10" r="2.5" />
+        <path d="M4.5 17a4 4 0 0 1 7 0" />
+        <line x1="14" y1="9" x2="19" y2="9" />
+        <line x1="14" y1="13" x2="19" y2="13" />
+        <line x1="14" y1="17" x2="17" y2="17" />
+      </svg>
+
+      {hovered && (
+        <span
+          role="tooltip"
+          style={{
+            position: 'absolute',
+            bottom: '100%',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            marginBottom: '6px',
+            padding: '4px 8px',
+            backgroundColor: '#1f2937',
+            color: '#fff',
+            fontSize: '12px',
+            lineHeight: 1.2,
+            borderRadius: '4px',
+            whiteSpace: 'nowrap',
+            pointerEvents: 'none',
+            zIndex: 50,
+          }}
+        >
+          View Resume
+        </span>
+      )}
+    </span>
+  );
+};
 
 // FORMSPREE FETCH LOGIC
 function ContactForm() {
@@ -45,7 +114,7 @@ function ContactForm() {
       </div>
       <div className="form-row">
         <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" placeholder="hello@your-query.com"required />
+        <input id="email" name="email" type="email" placeholder="hello@your-query.com" required />
       </div>
       <div className="form-row">
         <label htmlFor="message">Message</label>
@@ -109,6 +178,8 @@ function App() {
         <div className="socials">
           <a href="https://github.com/Arindam-18s" target="_blank" rel="noreferrer" aria-label="GitHub"><GithubIcon /></a>
           <a href="https://www.linkedin.com/in/arindam-samadder/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedinIcon /></a>
+          <a href="https://leetcode.com/u/arindamsamadder18/" target="_blank" rel="noreferrer" aria-label="LeetCode"><LeetcodeIcon /></a>
+          <a href="https://docs.google.com/document/d/1u4Obrj40F31u_N2OiJVNXu2rUEbNm5Uo/edit?usp=sharing&ouid=101238721347875436747&rtpof=true&sd=true" target="_blank" rel="noreferrer" aria-label="Resume"><ResumeIcon /></a>
         </div>
         <div className="line"></div>
       </aside>
@@ -116,7 +187,7 @@ function App() {
       {/* RIGHT SIDEBAR - EMAIL */}
       <aside className="sidebar right-sidebar">
         <div className="email-link">
-          <a href="arindam.samadder18@gmail.com">arindam.samadder18@gmail.com</a>
+          <a href="mailto:arindam.samadder18@gmail.com">arindam.samadder18@gmail.com</a>
         </div>
         <div className="line"></div>
       </aside>
@@ -131,7 +202,7 @@ function App() {
             <div className="tagline">Aspiring Systems Developer</div>
             <p className="location-tag">— based in Kolkata, India</p>
             <p className="bio">
-              I'm a software devoloper specializing in building (and occasionally designing) exceptional digital experiences. 
+              I'm a software developer specializing in building (and occasionally designing) exceptional digital experiences. 
               Currently, I'm focused on building accessible, human-centered products.
             </p>
             <a href="#projects" className="cta-btn">Check out my work!</a>
@@ -194,6 +265,7 @@ function App() {
         <section id="experience" className="section fade-in">
           <h2 className="section-title"><span>03.</span> Academic Journey So Far</h2>
           <AcademicStatus />
+          <br></br>
           <h2 className="section-title"><span>🏑</span> Where I've Collaborated</h2>
           <div className="experience-content">
             <div className="job">
@@ -204,6 +276,7 @@ function App() {
                 <li>Work alongside Fellow Researchers and Trainees to lead the research, development, and architecture of technical solutions.</li>
                 <li>Collaborate with AI, Deep Learning - Machine Learning, Data Science Researchers and other engineers to transform creative concepts into production realities.</li>
               </ul>
+                <InternshipProject />
             </div>
           </div>
         </section>
@@ -234,15 +307,25 @@ function App() {
           <ContactForm />
         </section>
       </main>
+
       {/* MOBILE FOOTER LINKS */}
       <footer className="mobile-footer">
         <div className="mobile-socials">
-          <a href="https://github.com/Arindam-18s" target="_blank" rel="noreferrer" aria-label="GitHub">
-            <GithubIcon />
-          </a>
-          <a href="https://www.linkedin.com/in/arindam-samadder/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <LinkedinIcon />
-          </a>
+          <div className="social-icons-row">
+            <a href="https://github.com/Arindam-18s" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <GithubIcon />
+            </a>
+            <a href="https://www.linkedin.com/in/arindam-samadder/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <LinkedinIcon />
+            </a>
+            <a href="https://leetcode.com/u/arindamsamadder18/" target="_blank" rel="noreferrer" aria-label="LeetCode">
+              <LeetcodeIcon />
+            </a>
+            <a href="https://docs.google.com/document/d/1u4Obrj40F31u_N2OiJVNXu2rUEbNm5Uo/edit?usp=sharing&ouid=101238721347875436747&rtpof=true&sd=true" target="_blank" rel="noreferrer" aria-label="Resume">
+              <ResumeIcon />
+            </a>
+          </div>
+
           <a href="mailto:arindam.samadder18@gmail.com" className="mobile-email">
             arindam.samadder18@gmail.com
           </a>

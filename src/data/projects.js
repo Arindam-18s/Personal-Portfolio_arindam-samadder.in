@@ -211,3 +211,53 @@ export const otherWorks = [
     image: null,
   },
 ];
+
+
+// ----- Research internship (rendered by InternshipProject.jsx) -----
+export const researchProject = {
+  kicker: 'Research Internship · IDEAS–ISI Kolkata',
+  title: 'Noise-Aware Deep Learning for Microscopy Image Denoising',
+  summary:
+    'Trained Noise Aware U-Net w/Edge loss, Attention Based U-Net, Swin U-Net Denoisers and transformer denoisers From Scratch on fluorescence nuclei images. They work well on familiar images, but quality dropped about 16 dB on images from a different imaging condition. Noise-aware and Swin models recovered about 2 dB of that gap.',
+  period: '21 Sep – 30 Nov 2026', 
+  tags: ['PyTorch', 'U-Net', 'Swin Transformer', 'Computer Vision'],
+  stats: [
+    { value: '+18 dB', label: 'PSNR over noisy input' },
+    { value: '−16 dB', label: 'drop on a new imaging condition' },
+    { value: '+2 dB', label: 'recovered by noise-aware and Swin models' },
+  ],
+  table: {
+    caption: 'Hold-out set: 1024×1024 images, 3-fold cross-validation',
+    headers: ['Model', 'PSNR (dB)', 'Dice'],
+    rows: [
+      { label: 'Standard U-Net', cells: ['13.0 ± 0.6', '0.56'] },
+      { label: 'Noise-aware + edge loss', cells: ['14.8 ± 0.3', '0.47'] },
+      { label: 'Swin denoiser', cells: ['15.0 ± 0.2', '0.74'], highlight: true },
+    ],
+  },
+  details: {
+    problem:
+      'Denoising is only useful if it removes noise without erasing nuclear borders and texture. The task followed the AI4Life MDC25 2D Nuclei challenge: 2,457 paired 256×256 training images, plus a separate set of 20 larger images that was never used for training.',
+    approach:
+      'Compared Gaussian and median filters, a standard U-Net, an edge-loss U-Net, a noise-aware U-Net (FiLM conditioning), DnCNN, and a SwinIR-style transformer. Large images were processed as overlapping 256×256 tiles.',
+    findings: [
+      'Higher PSNR did not guarantee preserved detail. The models produced smoother nuclei than the ground truth.',
+      'Edge loss and noise awareness gave no clear gain on familiar images once run-to-run variation was counted. These are reported as negative results.',
+    ],
+    limitations:
+      'Only 20 hold-out images, mostly single runs, and visible tile seams on large images. This is a research prototype, not a clinical tool.',
+    myRole: 'Trained Noise Aware U-Net w/Edge loss, Attention Based U-Net, Swin U-Net Denoisers and transformer denoisers From Scratch on fluorescence nuclei images. They work well on familiar images, but quality dropped about 16 dB on images from a different imaging condition. Noise-aware and Swin models recovered about 2 dB of that gap.',
+    team: 'Built with Abinash Mallick and Suyash Jaiswal, under mentor Mr. Aditya Shankar Pal (ISI Kolkata).',
+  },
+  links: [
+    { label: 'Final report (PDF)', href: '/research/report.PDF' },
+    { label: 'InternShip Certificate', href: '/research/certificate.PDF' },
+    { label: 'Code on GitHub', href: 'https://github.com/Arindam-18s/ideas-ISI-Internship_ai4life-mdc25-biomed-segmentation-2026' },
+  ],
+  figure: {
+    src: '/research/fig-holdout-comparison.PNG',
+    alt: 'Grid of model outputs on in-distribution and 1024×1024 hold-out images, next to the ground truth',
+    caption:
+      'Columns: standard U-Net, noise-aware U-Net with edge loss, Swin denoiser, ground truth. Bottom two rows are hold-out images, where tile seams and brightness mismatches show up even when the averaged scores look better.',
+  },
+};
