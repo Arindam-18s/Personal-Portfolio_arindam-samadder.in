@@ -69,10 +69,8 @@ export default function LeetCodeStreak() {
   );
   const dayIndexOf = (d) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / (DAY * 1000));
 
-  // --- Date Math for the Grid (past 12 months) ---
-  const startDate = new Date(today);
-  startDate.setFullYear(startDate.getFullYear() - 1);
-  startDate.setDate(startDate.getDate() + 1);
+  // --- Date Math for the Grid ---
+  const startDate = new Date(today.getFullYear(), today.getMonth() - 6, 1);
   startDate.setDate(startDate.getDate() - startDate.getDay());
 
   const days = [];
