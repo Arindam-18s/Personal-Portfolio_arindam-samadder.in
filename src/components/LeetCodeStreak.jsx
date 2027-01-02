@@ -69,12 +69,10 @@ export default function LeetCodeStreak() {
   );
   const dayIndexOf = (d) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / (DAY * 1000));
 
-  // --- Date Math for the Grid ---
-  const sixMonthsAgo = new Date();
-  sixMonthsAgo.setMonth(today.getMonth() - 6);
-
-  // Start the grid on a Sunday to align properly
-  const startDate = new Date(sixMonthsAgo);
+  // --- Date Math for the Grid (past 12 months) ---
+  const startDate = new Date(today);
+  startDate.setFullYear(startDate.getFullYear() - 1);
+  startDate.setDate(startDate.getDate() + 1);
   startDate.setDate(startDate.getDate() - startDate.getDay());
 
   const days = [];
@@ -84,7 +82,6 @@ export default function LeetCodeStreak() {
     days.push({
       date: new Date(currentDate),
       count: countByDay.get(dayIndexOf(currentDate)) ?? 0,
-      month: currentDate.toLocaleString('default', { month: 'short' }),
       dayOfWeek: currentDate.getDay()
     });
     currentDate.setDate(currentDate.getDate() + 1);
@@ -102,14 +99,17 @@ export default function LeetCodeStreak() {
   });
   if (currentWeek.length > 0) weeks.push(currentWeek);
 
-  // Month starts: the week index where each month begins
+  // Label each column by the month of its 1st-of-month day
+  const monthRef = (week) => (week.find((d) => d.date.getDate() === 1) || week[0]).date;
+
   const months = [];
-  let lastMonth = '';
+  let lastKey = null;
   weeks.forEach((week, wIndex) => {
-    const first = week[0];
-    if (first.month !== lastMonth) {
-      months.push({ label: first.month, wIndex });
-      lastMonth = first.month;
+    const ref = monthRef(week);
+    const key = `${ref.getFullYear()}-${ref.getMonth()}`;
+    if (key !== lastKey) {
+      months.push({ label: ref.toLocaleString('default', { month: 'short' }), wIndex });
+      lastKey = key;
     }
   });
 
